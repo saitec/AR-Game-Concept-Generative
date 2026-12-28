@@ -1,0 +1,15 @@
+{
+  "name": "off-my-table",
+  "private": true,
+  "description": "An AR game in the browser. Bugs break through your table to steal lunch, and you flick them off.",
+  "scripts": {
+    "dev": "node packages/check/serve.cjs apps/web 8080",
+    "build": "node packages/check/build.cjs",
+    "check": "npm run build && node packages/check/check.cjs",
+    "shots": "npm run build && node packages/capture/shots.cjs",
+    "video": "npm run build && node packages/capture/video.cjs",
+    "model": "node packages/models/pack.cjs"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": { "playwright": "1.63.0", "three": "0.183.0" }
+}

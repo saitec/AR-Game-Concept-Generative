@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Off My Table</title>
+<meta name="description" content="Bugs break through your table to steal lunch. Flick them off. An AR game that runs in the browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="canonical" href="https://saitec.github.io/AR-Game-Concept-Generative/">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta property="og:title" content="Off My Table">
+<meta property="og:description" content="Bugs break through your real table to steal lunch. Flick them off. An AR game that runs in the browser.">
+<meta property="og:image" content="https://saitec.github.io/AR-Game-Concept-Generative/assets/share.jpg">
+<meta property="og:url" content="https://saitec.github.io/AR-Game-Concept-Generative/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c8261b">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@500;700&display=swap">
+<style>
+:root{--red:#d42a1c;--deep:#8f150c;--butter:#ffd65a;--ink:#23120c;--milk:#fffaf0;--show:"Bagel Fat One","Arial Rounded MT Bold",system-ui,sans-serif;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--out:cubic-bezier(.2,.9,.25,1)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--red);color:var(--milk);font:500 17px/1.4 Figtree,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{position:fixed;inset:0}
+canvas{display:block}#view,#trail{position:absolute;inset:0;width:100%;height:100%}#view{touch-action:none}#trail{pointer-events:none}
+button{font:700 17px/1.2 Figtree,system-ui,sans-serif;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+.btn{min-height:56px;padding:15px 24px;border-radius:18px;background:var(--milk);color:var(--ink);transition:transform .16s var(--out),opacity .2s}
+.btn.main{background:var(--butter)}.btn:active{transform:scale(.96)}.btn:disabled{opacity:.55}
+.text{min-height:44px;padding:8px 4px;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.ui{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s;pointer-events:none}.ui button,.ui input{pointer-events:auto}
+[data-state=boot] #boot,[data-state=title] #title,[data-state=place] #place,[data-state=photo] #photo,[data-state=play] #hud,[data-state=over] #over{visibility:visible;opacity:1;transition:opacity .35s}
+
+#boot{display:grid;place-content:center;justify-items:center;gap:22px;background:var(--red);z-index:3}
+#boot p:first-child{font:400 clamp(44px,12vw,84px)/.9 var(--show);text-align:center}
+#track{width:min(260px,60vw);height:12px;border-radius:6px;background:var(--deep);overflow:hidden}#bar{height:100%;background:var(--butter);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+
+#title{display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--st) + 26px) calc(var(--sr) + 22px) calc(var(--sb) + 18px) calc(var(--sl) + 22px)}
+h1{font:400 clamp(68px,22vw,138px)/.8 var(--show);color:var(--milk);letter-spacing:-.01em;text-shadow:0 .035em 0 var(--deep),0 .06em .3em rgba(50,5,0,.45)}
+#lede{margin-top:20px;max-width:21em;font-size:19px;line-height:1.35;font-weight:700;text-shadow:0 1px 3px rgba(40,5,0,.75),0 0 18px rgba(40,5,0,.6);text-wrap:balance}
+#acts{display:grid;gap:10px;width:100%;max-width:400px}#acts .btn{width:100%;box-shadow:0 3px 14px rgba(50,5,0,.28)}
+#note{max-width:26em;margin-bottom:12px;font-size:15.5px;border-radius:14px}#note:not(:empty){padding:13px 16px;background:var(--ink)}
+#title .text{align-self:flex-start;text-shadow:0 1px 6px rgba(40,5,0,.8)}
+
+.foot{position:absolute;left:0;right:0;bottom:0;display:grid;justify-items:center;gap:12px;padding:0 calc(var(--sr) + 22px) calc(var(--sb) + 22px) calc(var(--sl) + 22px)}
+.foot p{max-width:22em;padding:12px 18px;border-radius:16px;background:var(--ink);text-align:center;font-weight:700;text-wrap:balance}
+.foot .btn{width:100%;max-width:400px}.foot label{display:flex;align-items:center;gap:14px;width:100%;max-width:400px;padding:4px 18px;min-height:48px;border-radius:16px;background:var(--ink);font-weight:700;font-size:15px}
+input[type=range]{flex:1;accent-color:var(--butter);height:44px;min-width:0}
+.x{position:absolute;top:calc(var(--st) + 14px);left:calc(var(--sl) + 14px);min-width:44px;min-height:44px;padding:0 16px;border-radius:14px;background:var(--ink);font-size:15px}
+
+#lunch{position:absolute;top:calc(var(--st) + 10px);left:calc(var(--sl) + 10px);display:flex;padding:3px 7px;border-radius:18px;background:var(--milk);box-shadow:0 2px 12px rgba(40,5,0,.25)}
+#lunch i{width:clamp(25px,7.2vw,42px);aspect-ratio:1;transition:transform .35s var(--out),opacity .3s,filter .3s}#lunch canvas{width:100%;height:100%}
+#lunch .risk{animation:risk .45s infinite alternate}#lunch .lost{opacity:.22;filter:grayscale(1);transform:scale(.72)}@keyframes risk{to{transform:translateY(-3px) rotate(9deg) scale(1.12)}}
+#right{position:absolute;top:calc(var(--st) + 10px);right:calc(var(--sr) + 10px);display:flex;gap:10px;align-items:flex-start;text-align:right}
+#right>div{padding:7px 14px 8px;min-width:96px;min-height:44px;border-radius:14px;background:var(--ink)}#score{font:400 30px/1 var(--show);font-variant-numeric:tabular-nums}#wave,#combo{font-size:13px;font-weight:700}#combo{color:var(--butter)}
+#pauseB{width:44px;height:44px;border-radius:14px;background:var(--ink);display:grid;place-items:center}
+#slam{--k:0;position:absolute;right:calc(var(--sr) + 18px);bottom:calc(var(--sb) + 22px);width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--butter) calc(var(--k)*1%),rgba(255,250,240,.35) 0);display:grid;place-items:center;transition:transform .2s var(--out)}
+#slam span{width:76px;height:76px;border-radius:50%;background:var(--ink);display:grid;place-content:center;justify-items:center;font-size:14px;gap:1px}#slam.full span{background:var(--red)}#slam.full{animation:beat .7s infinite alternate var(--out)}#slam:active{transform:scale(.9)}@keyframes beat{to{transform:scale(1.09)}}
+#boss{position:absolute;top:calc(var(--st) + 72px);left:50%;width:min(340px,70vw);transform:translateX(-50%);text-align:center;font-weight:700;font-size:15px;text-shadow:0 1px 5px rgba(30,5,0,.9)}#boss div{height:14px;margin-top:4px;border-radius:7px;background:var(--ink);overflow:hidden;padding:3px}#bossBar{display:block;height:8px;border-radius:4px;background:var(--red);transform-origin:left;transition:transform .25s var(--out)}
+#banner{position:absolute;left:0;right:0;top:19%;display:grid;justify-items:center;opacity:0;transform:scale(.8) rotate(-2deg);transition:opacity .25s,transform .4s var(--out);text-align:center;pointer-events:none}#banner.on{opacity:1;transform:rotate(-2deg)}
+#bBig{padding:8px 24px 11px;border-radius:20px;background:var(--butter);color:var(--ink);font:400 clamp(34px,9.5vw,64px)/1 var(--show)}#bSmall{margin-top:-4px;padding:8px 18px;border-radius:14px;background:var(--ink);font-weight:700}
+#banner.boss #bBig{background:var(--red);color:var(--milk)}#banner.slam #bBig{background:var(--milk)}
+#pops b{position:absolute;transform:translate(-50%,-50%);font:400 21px/1 var(--show);white-space:nowrap;text-shadow:0 2px 0 rgba(35,18,12,.85),0 0 8px rgba(35,18,12,.6);animation:pop .9s var(--out) forwards;pointer-events:none}#pops .hot{color:var(--butter);font-size:27px}#pops .good{color:#c9f5a2}#pops .block{color:#d5dbe0}
+@keyframes pop{0%{transform:translate(-50%,-20%) scale(.4)}25%{transform:translate(-50%,-90%) scale(1.12)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-190%)}}
+#sting{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(closest-side at 50% 45%,rgba(255,190,40,.25),rgba(190,40,10,.85) 130%)}#sting.on{animation:sting 2.6s}@keyframes sting{0%,45%{opacity:1;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}100%{opacity:0;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+
+#pause,#over .card{pointer-events:auto}#pause{position:absolute;inset:0;display:grid;place-content:center;gap:12px;background:rgba(143,21,12,.9);z-index:4}#pause h2,.card h2{font:400 clamp(44px,12vw,74px)/.92 var(--show);text-wrap:balance}#pause .btn{min-width:260px}#pause .text{justify-self:center}
+#over{display:grid;align-items:end;justify-items:center}.card{width:100%;max-width:520px;padding:26px 24px calc(var(--sb) + 20px);background:var(--red);border-radius:28px 28px 0 0;display:grid;gap:14px}#over[data-won=true] .card{background:var(--butter);color:var(--ink)}
+#oScore{font:400 clamp(58px,17vw,92px)/.9 var(--show);font-variant-numeric:tabular-nums}#oRow{display:flex;gap:26px;font-size:15px}#oRow b{display:block;font:400 26px/1.1 var(--show)}#over[data-won=true] #more,#over[data-won=true] #more[hidden]+#again{background:var(--red);color:var(--milk)}#over[data-won=true] #more:not([hidden])+#again{background:var(--milk)}.card .btn{width:100%}.card .text{justify-self:center}
+@media(max-width:560px){#lunch{display:grid;grid-template-columns:repeat(4,1fr);padding:4px 7px}#lunch i{width:30px}#boss{top:calc(var(--st) + 104px)}}
+@media(min-width:700px){#lede{width:fit-content;max-width:19em;padding:12px 18px;border-radius:16px;background:var(--ink);text-shadow:none;font-size:18px}#over{align-items:center}.card{border-radius:28px;padding:32px}}
+dialog{margin:auto;max-width:min(560px,92vw);max-height:84vh;padding:26px;border:0;border-radius:24px;background:var(--milk);color:var(--ink);font-size:15.5px;overflow:auto;-webkit-user-select:text;user-select:text}dialog::backdrop{background:rgba(60,8,3,.75)}dialog h2{font:400 34px/1 var(--show);margin-bottom:12px}dialog p{margin-bottom:12px}dialog a{color:var(--deep)}dialog .btn{background:var(--butter);width:100%}
+@media(max-height:480px) and (orientation:landscape){h1{font-size:64px}#lede{margin-top:8px;font-size:16px}#title{flex-direction:row;align-items:end;gap:24px}#slam{width:76px;height:76px}#slam span{width:62px;height:62px;font-size:12px}#banner{top:26%}.card{max-height:96vh;overflow:auto;gap:8px;padding-block:14px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}#pops b{animation-duration:.9s!important}#sting.on{animation-duration:2.6s!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.183.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.183.0/examples/jsm/"}}</script>
+</head>
+<body data-state="boot">
+<canvas id="view" aria-label="The table"></canvas><canvas id="trail" aria-hidden="true"></canvas>
+
+<section class="ui" id="boot"><p>Off My<br>Table</p><div id="track"><div id="bar"></div></div><p id="bootMsg">Setting the table</p></section>
+
+<section class="ui" id="title">
+  <div><h1>Off My<br>Table</h1><p id="lede">Bugs are coming up through your table for your lunch. Flick them off.</p></div>
+  <div><p id="note" role="status"></p>
+    <div id="acts"><button class="btn main" id="goAR">Play on my real table</button><button class="btn" id="goPhoto">Use a photo of my table</button><button class="btn" id="goDesk">Play on this table</button></div>
+    <button class="text" id="credB">Credits</button></div>
+  <input type="file" id="file" accept="image/*" hidden>
+</section>
+
+<section class="ui" id="place"><button class="x" data-home>Back</button><div class="foot"><p id="placeMsg"></p><button class="btn main" id="set" disabled>Set the table</button></div></section>
+
+<section class="ui" id="photo"><button class="x" data-home>Back</button><div class="foot"><p>Match the grid to your tabletop. Drag to tilt and turn, pinch or scroll to resize</p><label for="tilt">Tilt<input type="range" id="tilt" min="0.2" max="1.45" step="0.01" value="0.75"></label><button class="btn main" id="photoGo">Set the table</button></div></section>
+
+<section class="ui" id="hud">
+  <div id="lunch" role="img" aria-label="Lunch still on the table"></div>
+  <div id="right"><div><p id="score">0</p><p id="wave"></p><p id="combo"></p></div><button id="pauseB" aria-label="Pause"><svg width="16" height="18" fill="currentColor"><rect width="5" height="18" rx="1.5"/><rect x="11" width="5" height="18" rx="1.5"/></svg></button></div>
+  <div id="boss" hidden>The crayfish<div><span id="bossBar"></span></div></div>
+  <div id="banner" role="status"><p id="bBig"></p><p id="bSmall"></p></div>
+  <button id="slam" aria-label="Slam the table"><span><svg width="30" height="28" viewBox="0 0 30 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5h12.5a3 3 0 0 1 3 3v4.6a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5V7.5a2 2 0 0 1 2-2ZM11.5 5.5v5M16 5.5v5M20 5.7v4.8M3 25h24M3 19.5l-1.5-2M27 19.5l1.5-2"/></svg>Slam</span></button>
+  <div id="pops"></div><div id="sting"></div>
+  <div id="pause" hidden><h2>Paused</h2><button class="btn main" id="resume">Keep playing</button><button class="btn" id="mute">Sound on</button><button class="text" data-home>Leave the table</button></div>
+</section>
+
+<section class="ui" id="over"><div class="card"><h2 id="oTitle"></h2><p id="oSub"></p><p id="oScore"></p><p id="oBest"></p><div id="oRow"><p><b id="oK"></b>bugs flicked</p><p><b id="oS"></b>strikes</p><p><b id="oC"></b>best run</p></div><button class="btn main" id="more" hidden>Keep going</button><button class="btn main" id="again">Play again</button><button class="text" data-home>Change table</button></div></section>
+
+<dialog id="credits" aria-labelledby="ch"><h2 id="ch">Credits</h2>
+<p>Models were found through <a href="https://prash820.github.io/3d-model-library/">the 3D Model Library</a>. All of them are CC0. They were made smaller for phones.</p>
+<p><strong>Rhinoceros beetle, giant hornet, paddle crab, Japanese crayfish:</strong> ffish.asia and floraZia. <strong>Sixteen-spot ladybird, housefly:</strong> disc3d. <strong>Churchyard beetle:</strong> Virtual Museums of Małopolska.</p>
+<p><strong>Food, plate, tea set, tablecloth, room:</strong> <a href="https://polyhaven.com">Poly Haven</a>. <strong>Sounds:</strong> <a href="https://github.com/joshwcomeau/button-sounds">button-sounds</a> by Josh Comeau, MIT.</p>
+<p><strong>Tracking:</strong> 8th Wall XR Engine, © 2026 Niantic Spatial, Inc., provided as is, without warranties, under the <a href="https://8thwall.org/docs/engine/license">XR Engine License Agreement</a>. <strong>Drawing:</strong> <a href="https://threejs.org">three.js</a>, MIT.</p>
+<p>The camera picture and your photos stay on your device.</p><button class="btn" id="credX">Close</button></dialog>
+<script type="module" src="js/main.js" onerror="document.getElementById('bootMsg').textContent='The game did not load. Check your connection and reload.'"></script>
+</body>
+</html>
