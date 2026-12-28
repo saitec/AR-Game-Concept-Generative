@@ -10,6 +10,8 @@ It's an augmented reality game that runs in a web page. Point your phone at a re
 
 There's a [longer film with sound](docs/media/trailer.mp4), and [every picture is in the tour](docs/tour.md).
 
+**Want to make your own?** Read [Build your own AR game](docs/build-your-own.md), or [download it as a PDF](docs/build-your-own.pdf). It's written so you can hand it straight to an AI agent.
+
 | On a phone | A photo of your table | The crayfish |
 | --- | --- | --- |
 | ![Playing on a phone](docs/media/phone.gif) | ![Bugs on a photographed table](docs/media/real-table.jpg) | ![The crayfish](docs/media/crayfish.gif) |
@@ -60,7 +62,7 @@ apps/web/           the game, this is what gets published
 packages/check/     opens the game and plays it before anything goes live
 packages/capture/   takes the screenshots and films the videos
 packages/models/    turns a .glb into a file the game can load
-docs/               the tour, and all the pictures and films
+docs/               the tour, the build-your-own guide, and all the pictures and films
 .github/workflows/  check, then publish
 ```
 
