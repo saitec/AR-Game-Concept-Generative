@@ -17,11 +17,14 @@ The models were found through [the 3D Model Library](https://prash820.github.io/
 
 | What | From | Licence |
 | --- | --- | --- |
-| [three.js](https://threejs.org) | jsDelivr | MIT |
 | 8th Wall XR Engine, © 2026 Niantic Spatial, Inc., provided as is, without warranties | jsDelivr | [XR Engine License Agreement](https://8thwall.org/docs/engine/license) |
 | Bagel Fat One, Figtree | Google Fonts | SIL Open Font License |
 
-The engine is never copied into this repository.
+The engine is never copied into this repository or the site.
+
+## Copied into the site when it's built
+
+[three.js](https://threejs.org), MIT. Its licence goes along with it, in `lib/three/LICENSE`.
 
 ## Sounds licence
 

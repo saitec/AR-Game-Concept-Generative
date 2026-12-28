@@ -30,9 +30,9 @@ Rules, waves, stats: `js/game.js`. Input, camera, screens, photo mode: `js/main.
 - Legs move in the vertex shader. `spec` in `BUGS` says how far from the body a leg begins. Wrong numbers make the body wobble.
 - Models are `.json` files with a base64 `.glb` inside, because some hosts won't serve `.glb`.
 - `globalThis.__omt` is for the checks and the camera: `stop()` freezes the clock, `step(n)` moves it, `toScreen(point)` finds a pixel. Keep it.
-- The checks swap jsDelivr for `node_modules/three` and leave the tracking engine out, so they never test live tracking. Say so if you touch `ar.js`.
+- The checks leave the tracking engine out, so they never test live tracking. Say so if you touch `ar.js`.
 - `?any` in the address allows live AR on a laptop with a webcam.
-- three.js is pinned in `package.json` and twice in `index.html`. Keep them equal.
+- three.js is pinned in `package.json`. The build copies the parts the game uses into `dist/lib`, and the dev server reads them from `node_modules`.
 
 ## Words
 

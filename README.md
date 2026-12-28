@@ -104,7 +104,7 @@ git revert HEAD
 
 `npm run check` builds the site and then acts like a player:
 
-- every file is there, none is too heavy, and the whole game stays under 6.2 MB
+- every file is there, none is too heavy, and the whole game stays under 7.1 MB
 - the title fits on a small phone, on a phone held sideways and on a laptop, with buttons big enough to tap
 - a real swipe sends a real bug flying and scores points
 - a good player can win all seven waves, and someone who does nothing loses
@@ -160,7 +160,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). You can change words from your browser 
 
 - **The live site is public.** So is everything in this repository. Don't put a photo of someone's home or face in it without asking them.
 - **Nothing is uploaded.** The camera picture and any photo you pick stay on the phone. Keep it that way.
-- **Two things come from other servers** while you play: three.js and the tracking engine from jsDelivr, and the fonts from Google. If jsDelivr is down, the game doesn't start.
+- **Two things come from other servers** while you play: the tracking engine from jsDelivr, and the fonts from Google. If jsDelivr is down, live AR won't start, but the photo and the picnic table still work.
 - **The tracking engine isn't open source.** It's free for this kind of free game, but its licence asks for the credit line in the Credits box. Leave that line alone. Read [the licence](https://8thwall.org/docs/engine/license) before you charge for the game or put it in an advert.
 - **Phones get hot.** Live AR runs the camera, the tracking and the 3D at once. Every heavier model costs somebody a smooth game.
 - **Say what's yours.** If you add a model or a sound, add it to [THIRD-PARTY.md](THIRD-PARTY.md) and to the Credits box.
@@ -169,7 +169,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). You can change words from your browser 
 
 1. Open the live site on a phone and play one round on a real table.
 2. Look at the [Actions tab](https://github.com/saitec/AR-Game-Concept-Generative/actions) for red crosses.
-3. If you update three.js, change it in `package.json` and in both places in `apps/web/index.html`. The checks complain if they don't match.
+3. If you update three.js, change the version in `package.json`, run `npm install`, then `npm run check`. The build copies it into the site.
 4. If the game looks different now, run `npm run shots` and commit the new pictures.
 
 ## What's still not perfect

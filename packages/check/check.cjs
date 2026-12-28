@@ -1,7 +1,7 @@
 // Opens the built game like a player would. Each check fails with one plain sentence.
 const fs = require('fs'), path = require('path'), { launch, open, ROOT } = require('./open.cjs')
 const DIST = path.join(ROOT, 'apps/web/dist'), BOT = path.join(__dirname, 'bot.js'), PHOTO = path.join(ROOT, 'docs/media/table.jpg')
-const HEAVIEST = 1000 * 1024, TOTAL = 6.2 * 1024 * 1024, TRIANGLES = 260000
+const HEAVIEST = 1000 * 1024, TOTAL = 7.1 * 1024 * 1024, TRIANGLES = 260000
 const must = (ok, why) => { if (!ok) throw new Error(why) }, only = process.argv[2]
 const swipe = async (p, at) => { await p.mouse.move(at.x - 60, at.y); await p.mouse.down(); await p.mouse.move(at.x + 70, at.y, { steps: 6 }); await p.mouse.up() }
 
@@ -14,8 +14,9 @@ const swipe = async (p, at) => { await p.mouse.move(at.x - 60, at.y); await p.mo
     const all = fs.readdirSync(DIST, { recursive: true }).filter((f) => fs.statSync(path.join(DIST, f)).isFile()), size = (f) => fs.statSync(path.join(DIST, f)).size
     const fat = all.filter((f) => size(f) > HEAVIEST), sum = all.reduce((n, f) => n + size(f), 0); must(!fat.length, 'too heavy: ' + fat); must(sum < TOTAL, `the whole game is ${(sum / 1048576).toFixed(1)} MB`)
     for (const f of all.filter((f) => f.endsWith('.json'))) must(Buffer.from(JSON.parse(fs.readFileSync(path.join(DIST, f), 'utf8')).glb, 'base64').toString('latin1', 0, 4) === 'glTF', f + ' is not a model')
-    const html = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8'), v = JSON.parse(fs.readFileSync(path.join(ROOT, 'node_modules/three/package.json'))).version; must(html.split(`three@${v}/`).length === 3, `index.html and package.json name different three.js versions (package.json has ${v})`)
+    const html = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8')
     for (const [, f] of html.matchAll(/(?:href|src)="((?:assets|js)\/[^"]+)"/g)) must(all.includes(path.normalize(f)), 'index.html names a missing file: ' + f)
+    must(!/https:\/\/[^"]*\.js/.test(html), 'index.html loads a script from someone else\'s server')
     must(all.includes(path.normalize('assets/share.jpg')), 'the share picture is missing')
   })
   for (const [width, height, phone] of [[360, 740, true], [844, 390, true], [1440, 900, false]]) check(`title at ${width}`, () => page({ width, height, phone }, async (p) => {

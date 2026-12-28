@@ -95,7 +95,6 @@ Without a name it takes them all. Look at every picture before you commit it.
 | `too heavy: assets/...` | Make that model smaller |
 | `the whole game is ... MB` | Something big was added. Shrink it, or raise the limit on purpose in `packages/check/check.cjs` |
 | `lost in wave 5, wave 6` | A good player can't win any more. Make that wave easier |
-| `index.html and package.json name different three.js versions` | Change the version in both places |
 | `Executable doesn't exist` | Run `npx playwright install chromium` |
 | "Live AR needs a phone" | That's right on a laptop. Use a photo, or the picnic table |
 | "The camera is switched off for this page" | Allow the camera in the browser settings and reload |
