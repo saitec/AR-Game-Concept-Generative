@@ -10,7 +10,7 @@ It's an augmented reality game that runs in a web page. Point your phone at a re
 
 There's a [longer film with sound](docs/media/trailer.mp4), and [every picture is in the tour](docs/tour.md).
 
-**Want to make your own?** Read [Build your own AR game](docs/build-your-own.md), or [download it as a PDF](docs/build-your-own.pdf). It's written so you can hand it straight to an AI agent.
+**Want to make your own?** Read the [picture guide (PDF)](docs/build-your-own.pdf), and hand the [text version](docs/build-your-own.md) to your AI agent.
 
 | On a phone | A photo of your table | The crayfish |
 | --- | --- | --- |
@@ -187,4 +187,6 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). You can change words from your browser 
 
 All the models are CC0, found through [Prashant's 3D Model Library](https://prash820.github.io/3d-model-library/). The scans come from ffish.asia, floraZia, disc3d, the Virtual Museums of Małopolska and Poly Haven. The sounds are by Josh Comeau. [The full list is here](THIRD-PARTY.md).
 
-This repository doesn't have a licence of its own yet. That's the owner's choice to make.
+## Licence
+
+Our code is under the [MIT licence](LICENSE), so you can copy it, change it and use it in your own game. The models, the sounds and the tracking engine keep [their own licences](THIRD-PARTY.md).
